@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA World Cup 2026 – Group Stage Schedule (Barcelona/Madrid Time)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C8102E;
+    --gold: #F4D03F;
+    --navy: #0A1628;
+    --navy-mid: #1A2E4A;
+    --surface: #F7F8FA;
+    --card: #FFFFFF;
+    --border: #E2E6ED;
+    --text: #1A1A2E;
+    --muted: #6B7A90;
+    --spain: #C8102E;
+    --spain-bg: #FFF0F0;
+    --usa: #1B3A6B;
+    --usa-bg: #EEF3FF;
+    --highlight-spain: #FFE8E8;
+    --highlight-usa: #E8EEFF;
+    --badge-height: 28px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 1.5rem 1rem 1.2rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .site-header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .site-header h1 span { color: var(--gold); }
+  .site-header p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    justify-content: center;
+    padding: 10px 1rem 8px;
+    background: var(--navy-mid);
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch {
+    width: 16px; height: 10px; border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch-spain { background: var(--highlight-spain); border: 1.5px solid var(--spain); }
+  .swatch-usa   { background: var(--highlight-usa);   border: 1.5px solid var(--usa); }
+  .swatch-late  { background: #2a2a2a; }
+
+  /* MAIN */
+  main { max-width: 740px; margin: 0 auto; padding: 1.2rem 0.75rem 3rem; }
+
+  /* STAGE DIVIDER */
+  .stage-block { margin-bottom: 2.2rem; }
+  .stage-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .day-heading {
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+  }
+  .day-heading small {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    margin-left: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  /* MATCH ROW */
+  .match {
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    align-items: center;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .match:last-child { border-bottom: none; }
+
+  .match.spain { background: var(--highlight-spain); }
+  .match.usa   { background: var(--highlight-usa); }
+
+  .time-col {
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .time-main {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    display: block;
+  }
+  .time-late .time-main { color: #888; }
+  .time-note {
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .match-info { min-width: 0; }
+  .match-teams {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .match.spain .match-teams,
+  .match.usa .match-teams {
+    font-weight: 700;
+  }
+  .match.spain .match-teams { color: var(--spain); }
+  .match.usa   .match-teams { color: var(--usa); }
+
+  .match-venue {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .grp-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  .match.spain .grp-badge { border-color: #e8a0a0; color: #a00; background: #fff0f0; }
+  .match.usa   .grp-badge { border-color: #a0b4e0; color: #0a3080; background: #eef3ff; }
+
+  /* FOOTNOTE */
+  footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding: 1rem;
+    line-height: 1.7;
+  }
+
+  /* PRINT */
+  @media print {
+    .site-header { position: static; }
+    .day-card { break-inside: avoid; }
+    .match { padding: 6px 10px; }
+    body { font-size: 12px; }
+  }
+
+  /* MOBILE tweaks */
+  @media (max-width: 480px) {
+    .match { grid-template-columns: 52px 1fr auto; padding: 8px 10px; gap: 7px; }
+    .match-teams { font-size: 0.82rem; }
+    .match-venue { font-size: 0.65rem; }
+    .time-main { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>⚽ FIFA World Cup <span>2026</span></h1>
+  <p>Group Stage Schedule · All times Barcelona / Madrid (CEST, UTC+2)</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-swatch swatch-spain"></span> Spain match</div>
+  <div class="legend-item"><span class="legend-swatch swatch-usa"></span> USA match</div>
+  <div class="legend-item"><span class="legend-swatch swatch-late"></span> * = after midnight (next calendar day)</div>
+</div>
+
+<main>
+
+  <!-- ======== JUNE 9 ======== -->
+  <div class="stage-block">
+    <div class="stage-label">Group Stage · June 2026</div>
+
+    <!-- TODAY June 9 — no matches -->
+
+    <!-- JUNE 11 -->
+    <div class="day-card">
+      <div class="day-heading">Thursday, June 11 <small>Day 1 — Opener</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Mexico vs South Africa</div>
+          <div class="match-venue">Estadio Azteca, Mexico City</div>
+        </div>
+        <div class="grp-badge">GRP A</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Fri</span></div>
+        <div class="match-info">
+          <div class="match-teams">South Korea vs Czechia</div>
+          <div class="match-venue">Estadio Akron, Zapopan</div>
+        </div>
+        <div class="grp-badge">GRP A</div>
+      </div>
+    </div>
+
+    <!-- JUNE 12 -->
+    <div class="day-card">
+      <div class="day-heading">Friday, June 12 <small>Day 2</small></div>
+      <div class="match usa">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Canada vs Bosnia & Herzegovina</div>
+          <div class="match-venue">BMO Field, Toronto</div>
+        </div>
+        <div class="grp-badge">GRP B</div>
+      </div>
+      <div class="match usa time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">🇺🇸 USA vs Paraguay</div>
+          <div class="match-venue">SoFi Stadium, Inglewood CA</div>
+        </div>
+        <div class="grp-badge">GRP D</div>
+      </div>
+    </div>
+
+    <!-- JUNE 13 -->
+    <div class="day-card">
+      <div class="day-heading">Saturday, June 13 <small>Day 3</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Qatar vs Switzerland</div>
+          <div class="match-venue">Levi's Stadium, Santa Clara</div>
+        </div>
+        <div class="grp-badge">GRP B</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Sun</span></div>
+        <div class="match-info">
+          <div class="match-teams">Brazil vs Morocco</div>
+          <div class="match-venue">MetLife Stadium, New Jersey</div>
+        </div>
+        <div class="grp-badge">GRP C</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Sun</span></div>
+        <div class="match-info">
+          <div class="match-teams">Haiti vs Scotland</div>
+          <div class="match-venue">Gillette Stadium, Foxborough</div>
+        </div>
+        <div class="grp-badge">GRP C</div>
+      </div>
+    </div>
+
+    <!-- JUNE 14 -->
+    <div class="day-card">
+      <div class="day-heading">Sunday, June 14 <small>Day 4</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">06:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Australia vs Türkiye</div>
+          <div class="match-venue">BC Place, Vancouver</div>
+        </div>
+        <div class="grp-badge">GRP D</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">19:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Germany vs Curaçao</div>
+          <div class="match-venue">NRG Stadium, Houston</div>
+        </div>
+        <div class="grp-badge">GRP E</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">22:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Netherlands vs Japan</div>
+          <div class="match-venue">AT&T Stadium, Arlington</div>
+        </div>
+        <div class="grp-badge">GRP F</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">01:00*</span><span class="time-note">Mon</span></div>
+        <div class="match-info">
+          <div class="match-teams">Ivory Coast vs Ecuador</div>
+          <div class="match-venue">Lincoln Financial Field, Philadelphia</div>
+        </div>
+        <div class="grp-badge">GRP E</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Mon</span></div>
+        <div class="match-info">
+          <div class="match-teams">Sweden vs Tunisia</div>
+          <div class="match-venue">Estadio BBVA, Monterrey</div>
+        </div>
+        <div class="grp-badge">GRP F</div>
+      </div>
+    </div>
+
+    <!-- JUNE 15 -->
+    <div class="day-card">
+      <div class="day-heading">Monday, June 15 <small>Day 5</small></div>
+      <div class="match spain">
+        <div class="time-col"><span class="time-main">18:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">🇪🇸 Spain vs Cape Verde</div>
+          <div class="match-venue">Mercedes-Benz Stadium, Atlanta</div>
+        </div>
+        <div class="grp-badge">GRP H</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Belgium vs Egypt</div>
+          <div class="match-venue">Lumen Field, Seattle</div>
+        </div>
+        <div class="grp-badge">GRP G</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Tue</span></div>
+        <div class="match-info">
+          <div class="match-teams">Saudi Arabia vs Uruguay</div>
+          <div class="match-venue">Hard Rock Stadium, Miami</div>
+        </div>
+        <div class="grp-badge">GRP H</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Tue</span></div>
+        <div class="match-info">
+          <div class="match-teams">Iran vs New Zealand</div>
+          <div class="match-venue">SoFi Stadium, Inglewood</div>
+        </div>
+        <div class="grp-badge">GRP G</div>
+      </div>
+    </div>
+
+    <!-- JUNE 16 -->
+    <div class="day-card">
+      <div class="day-heading">Tuesday, June 16 <small>Day 6</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">France vs Senegal</div>
+          <div class="match-venue">MetLife Stadium, New Jersey</div>
+        </div>
+        <div class="grp-badge">GRP I</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Wed</span></div>
+        <div class="match-info">
+          <div class="match-teams">Iraq vs Norway</div>
+          <div class="match-venue">Gillette Stadium, Foxborough</div>
+        </div>
+        <div class="grp-badge">GRP I</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Wed</span></div>
+        <div class="match-info">
+          <div class="match-teams">Argentina vs Algeria</div>
+          <div class="match-venue">Arrowhead Stadium, Kansas City</div>
+        </div>
+        <div class="grp-badge">GRP J</div>
+      </div>
+    </div>
+
+    <!-- JUNE 17 -->
+    <div class="day-card">
+      <div class="day-heading">Wednesday, June 17 <small>Day 7</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">06:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Austria vs Jordan</div>
+          <div class="match-venue">Levi's Stadium, Santa Clara</div>
+        </div>
+        <div class="grp-badge">GRP J</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">19:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Portugal vs DR Congo</div>
+          <div class="match-venue">NRG Stadium, Houston</div>
+        </div>
+        <div class="grp-badge">GRP K</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">22:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">England vs Croatia</div>
+          <div class="match-venue">AT&T Stadium, Arlington</div>
+        </div>
+        <div class="grp-badge">GRP L</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">01:00*</span><span class="time-note">Thu</span></div>
+        <div class="match-info">
+          <div class="match-teams">Ghana vs Panama</div>
+          <div class="match-venue">BMO Field, Toronto</div>
+        </div>
+        <div class="grp-badge">GRP L</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Thu</span></div>
+        <div class="match-info">
+          <div class="match-teams">Uzbekistan vs Colombia</div>
+          <div class="match-venue">Estadio Azteca, Mexico City</div>
+        </div>
+        <div class="grp-badge">GRP K</div>
+      </div>
+    </div>
+
+    <!-- JUNE 18 -->
+    <div class="day-card">
+      <div class="day-heading">Thursday, June 18 <small>Day 8</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">18:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Czechia vs South Africa</div>
+          <div class="match-venue">Mercedes-Benz Stadium, Atlanta</div>
+        </div>
+        <div class="grp-badge">GRP A</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Switzerland vs Bosnia & Herz.</div>
+          <div class="match-venue">SoFi Stadium, Inglewood</div>
+        </div>
+        <div class="grp-badge">GRP B</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Fri</span></div>
+        <div class="match-info">
+          <div class="match-teams">Canada vs Qatar</div>
+          <div class="match-venue">BC Place, Vancouver</div>
+        </div>
+        <div class="grp-badge">GRP B</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Fri</span></div>
+        <div class="match-info">
+          <div class="match-teams">Mexico vs South Korea</div>
+          <div class="match-venue">Estadio Akron, Zapopan</div>
+        </div>
+        <div class="grp-badge">GRP A</div>
+      </div>
+    </div>
+
+    <!-- JUNE 19 -->
+    <div class="day-card">
+      <div class="day-heading">Friday, June 19 <small>Day 9</small></div>
+      <div class="match usa">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">🇺🇸 USA vs Australia</div>
+          <div class="match-venue">Lumen Field, Seattle</div>
+        </div>
+        <div class="grp-badge">GRP D</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">Scotland vs Morocco</div>
+          <div class="match-venue">Gillette Stadium, Foxborough</div>
+        </div>
+        <div class="grp-badge">GRP C</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">02:30*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">Brazil vs Haiti</div>
+          <div class="match-venue">Lincoln Financial Field, Philadelphia</div>
+        </div>
+        <div class="grp-badge">GRP C</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">05:00*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">Türkiye vs Paraguay</div>
+          <div class="match-venue">Levi's Stadium, Santa Clara</div>
+        </div>
+        <div class="grp-badge">GRP D</div>
+      </div>
+    </div>
+
+    <!-- JUNE 20 -->
+    <div class="day-card">
+      <div class="day-heading">Saturday, June 20 <small>Day 10</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">19:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Netherlands vs Sweden</div>
+          <div class="match-venue">NRG Stadium, Houston</div>
+        </div>
+        <div class="grp-badge">GRP F</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">22:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Germany vs Ivory Coast</div>
+          <div class="match-venue">BMO Field, Toronto</div>
+        </div>
+        <div class="grp-badge">GRP E</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">02:00*</span><span class="time-note">Sun</span></div>
+        <div class="match-info">
+          <div class="match-teams">Ecuador vs Curaçao</div>
+          <div class="match-venue">Arrowhead Stadium, Kansas City</div>
+        </div>
+        <div class="grp-badge">GRP E</div>
+      </div>
+    </div>
+
+    <!-- JUNE 21 -->
+    <div class="day-card">
+      <div class="day-heading">Sunday, June 21 <small>Day 11</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">06:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Tunisia vs Japan</div>
+          <div class="match-venue">Estadio BBVA, Monterrey</div>
+        </div>
+        <div class="grp-badge">GRP F</div>
+      </div>
+      <div class="match spain">
+        <div class="time-col"><span class="time-main">18:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">🇪🇸 Spain vs Saudi Arabia</div>
+          <div class="match-venue">Mercedes-Benz Stadium, Atlanta</div>
+        </div>
+        <div class="grp-badge">GRP H</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Belgium vs Iran</div>
+          <div class="match-venue">SoFi Stadium, Inglewood</div>
+        </div>
+        <div class="grp-badge">GRP G</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Mon</span></div>
+        <div class="match-info">
+          <div class="match-teams">Uruguay vs Cape Verde</div>
+          <div class="match-venue">Hard Rock Stadium, Miami</div>
+        </div>
+        <div class="grp-badge">GRP H</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Mon</span></div>
+        <div class="match-info">
+          <div class="match-teams">New Zealand vs Egypt</div>
+          <div class="match-venue">BC Place, Vancouver</div>
+        </div>
+        <div class="grp-badge">GRP G</div>
+      </div>
+    </div>
+
+    <!-- JUNE 22 -->
+    <div class="day-card">
+      <div class="day-heading">Monday, June 22 <small>Day 12</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">19:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Argentina vs Austria</div>
+          <div class="match-venue">AT&T Stadium, Arlington</div>
+        </div>
+        <div class="grp-badge">GRP J</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">23:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">France vs Iraq</div>
+          <div class="match-venue">Lincoln Financial Field, Philadelphia</div>
+        </div>
+        <div class="grp-badge">GRP I</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">02:00*</span><span class="time-note">Tue</span></div>
+        <div class="match-info">
+          <div class="match-teams">Norway vs Senegal</div>
+          <div class="match-venue">MetLife Stadium, New Jersey</div>
+        </div>
+        <div class="grp-badge">GRP I</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">05:00*</span><span class="time-note">Tue</span></div>
+        <div class="match-info">
+          <div class="match-teams">Jordan vs Algeria</div>
+          <div class="match-venue">Levi's Stadium, Santa Clara</div>
+        </div>
+        <div class="grp-badge">GRP J</div>
+      </div>
+    </div>
+
+    <!-- JUNE 23 -->
+    <div class="day-card">
+      <div class="day-heading">Tuesday, June 23 <small>Day 13</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">19:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Portugal vs Uzbekistan</div>
+          <div class="match-venue">NRG Stadium, Houston</div>
+        </div>
+        <div class="grp-badge">GRP K</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">22:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">England vs Ghana</div>
+          <div class="match-venue">Gillette Stadium, Foxborough</div>
+        </div>
+        <div class="grp-badge">GRP L</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">01:00*</span><span class="time-note">Wed</span></div>
+        <div class="match-info">
+          <div class="match-teams">Panama vs Croatia</div>
+          <div class="match-venue">BMO Field, Toronto</div>
+        </div>
+        <div class="grp-badge">GRP L</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Wed</span></div>
+        <div class="match-info">
+          <div class="match-teams">Colombia vs DR Congo</div>
+          <div class="match-venue">Estadio Akron, Zapopan</div>
+        </div>
+        <div class="grp-badge">GRP K</div>
+      </div>
+    </div>
+
+    <!-- JUNE 24 — FINAL MATCHDAY GROUPS B, C, A -->
+    <div class="day-card">
+      <div class="day-heading">Wednesday, June 24 <small>Final matchday · Groups A, B, C</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Switzerland vs Canada</div>
+          <div class="match-venue">BC Place, Vancouver</div>
+        </div>
+        <div class="grp-badge">GRP B</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Bosnia & Herz. vs Qatar</div>
+          <div class="match-venue">Lumen Field, Seattle</div>
+        </div>
+        <div class="grp-badge">GRP B</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Thu</span></div>
+        <div class="match-info">
+          <div class="match-teams">Scotland vs Brazil</div>
+          <div class="match-venue">Hard Rock Stadium, Miami</div>
+        </div>
+        <div class="grp-badge">GRP C</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">00:00*</span><span class="time-note">Thu</span></div>
+        <div class="match-info">
+          <div class="match-teams">Morocco vs Haiti</div>
+          <div class="match-venue">Mercedes-Benz Stadium, Atlanta</div>
+        </div>
+        <div class="grp-badge">GRP C</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Thu</span></div>
+        <div class="match-info">
+          <div class="match-teams">Czechia vs Mexico</div>
+          <div class="match-venue">Estadio Azteca, Mexico City</div>
+        </div>
+        <div class="grp-badge">GRP A</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">03:00*</span><span class="time-note">Thu</span></div>
+        <div class="match-info">
+          <div class="match-teams">South Africa vs South Korea</div>
+          <div class="match-venue">Estadio BBVA, Monterrey</div>
+        </div>
+        <div class="grp-badge">GRP A</div>
+      </div>
+    </div>
+
+    <!-- JUNE 25 — FINAL MATCHDAY GROUPS D, E, F -->
+    <div class="day-card">
+      <div class="day-heading">Thursday, June 25 <small>Final matchday · Groups D, E, F</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">22:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Curaçao vs Ivory Coast</div>
+          <div class="match-venue">Lincoln Financial Field, Philadelphia</div>
+        </div>
+        <div class="grp-badge">GRP E</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">22:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Ecuador vs Germany</div>
+          <div class="match-venue">MetLife Stadium, New Jersey</div>
+        </div>
+        <div class="grp-badge">GRP E</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">01:00*</span><span class="time-note">Fri</span></div>
+        <div class="match-info">
+          <div class="match-teams">Japan vs Sweden</div>
+          <div class="match-venue">AT&T Stadium, Arlington</div>
+        </div>
+        <div class="grp-badge">GRP F</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">01:00*</span><span class="time-note">Fri</span></div>
+        <div class="match-info">
+          <div class="match-teams">Tunisia vs Netherlands</div>
+          <div class="match-venue">Arrowhead Stadium, Kansas City</div>
+        </div>
+        <div class="grp-badge">GRP F</div>
+      </div>
+      <div class="match usa time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Fri</span></div>
+        <div class="match-info">
+          <div class="match-teams">🇺🇸 Türkiye vs USA</div>
+          <div class="match-venue">SoFi Stadium, Inglewood</div>
+        </div>
+        <div class="grp-badge">GRP D</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Fri</span></div>
+        <div class="match-info">
+          <div class="match-teams">Paraguay vs Australia</div>
+          <div class="match-venue">Levi's Stadium, Santa Clara</div>
+        </div>
+        <div class="grp-badge">GRP D</div>
+      </div>
+    </div>
+
+    <!-- JUNE 26 — FINAL MATCHDAY GROUPS G, H, I -->
+    <div class="day-card">
+      <div class="day-heading">Friday, June 26 <small>Final matchday · Groups G, H, I</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Norway vs France</div>
+          <div class="match-venue">Gillette Stadium, Foxborough</div>
+        </div>
+        <div class="grp-badge">GRP I</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">21:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Senegal vs Iraq</div>
+          <div class="match-venue">BMO Field, Toronto</div>
+        </div>
+        <div class="grp-badge">GRP I</div>
+      </div>
+      <div class="match spain time-late">
+        <div class="time-col"><span class="time-main">02:00*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">🇪🇸 Uruguay vs Spain</div>
+          <div class="match-venue">Estadio Akron, Zapopan</div>
+        </div>
+        <div class="grp-badge">GRP H</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">02:00*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">Cape Verde vs Saudi Arabia</div>
+          <div class="match-venue">NRG Stadium, Houston</div>
+        </div>
+        <div class="grp-badge">GRP H</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">05:00*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">Egypt vs Iran</div>
+          <div class="match-venue">Lumen Field, Seattle</div>
+        </div>
+        <div class="grp-badge">GRP G</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">05:00*</span><span class="time-note">Sat</span></div>
+        <div class="match-info">
+          <div class="match-teams">New Zealand vs Belgium</div>
+          <div class="match-venue">BC Place, Vancouver</div>
+        </div>
+        <div class="grp-badge">GRP G</div>
+      </div>
+    </div>
+
+    <!-- JUNE 27 — FINAL MATCHDAY GROUPS J, K, L -->
+    <div class="day-card">
+      <div class="day-heading">Saturday, June 27 <small>Final matchday · Groups J, K, L</small></div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">23:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Panama vs England</div>
+          <div class="match-venue">MetLife Stadium, New Jersey</div>
+        </div>
+        <div class="grp-badge">GRP L</div>
+      </div>
+      <div class="match">
+        <div class="time-col"><span class="time-main">23:00</span></div>
+        <div class="match-info">
+          <div class="match-teams">Croatia vs Ghana</div>
+          <div class="match-venue">Lincoln Financial Field, Philadelphia</div>
+        </div>
+        <div class="grp-badge">GRP L</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">01:30*</span><span class="time-note">Sun</span></div>
+        <div class="match-info">
+          <div class="match-teams">Colombia vs Portugal</div>
+          <div class="match-venue">Hard Rock Stadium, Miami</div>
+        </div>
+        <div class="grp-badge">GRP K</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">01:30*</span><span class="time-note">Sun</span></div>
+        <div class="match-info">
+          <div class="match-teams">DR Congo vs Uzbekistan</div>
+          <div class="match-venue">Mercedes-Benz Stadium, Atlanta</div>
+        </div>
+        <div class="grp-badge">GRP K</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Sun</span></div>
+        <div class="match-info">
+          <div class="match-teams">Algeria vs Austria</div>
+          <div class="match-venue">Arrowhead Stadium, Kansas City</div>
+        </div>
+        <div class="grp-badge">GRP J</div>
+      </div>
+      <div class="match time-late">
+        <div class="time-col"><span class="time-main">04:00*</span><span class="time-note">Sun</span></div>
+        <div class="match-info">
+          <div class="match-teams">Jordan vs Argentina</div>
+          <div class="match-venue">AT&T Stadium, Arlington</div>
+        </div>
+        <div class="grp-badge">GRP J</div>
+      </div>
+    </div>
+
+  </div><!-- end stage-block -->
+
+</main>
+
+<footer>
+  ⚽ FIFA World Cup 2026 · Group Stage · All times CEST (Barcelona / Madrid, UTC+2)<br>
+  Times marked * are after midnight and fall on the next calendar day.<br>
+  Spain 🇪🇸 highlighted in red · USA 🇺🇸 highlighted in blue · Round of 32 begins June 28
+</footer>
+
+</body>
+</html>
